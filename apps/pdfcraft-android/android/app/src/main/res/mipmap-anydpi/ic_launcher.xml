@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MeroPDF Editor's icon, 1.0.5: Amr Hassan's artwork, drawn whole inside the 72 dp safe zone so no
-     launcher shape crops it - circle, squircle, rounded square, teardrop or square.
-     drawable/ic_launcher_foreground is his tile with only the white margin above its rounded top edge
-     made transparent (scripts/make_icon_layers.py), so that margin does not show against the backdrop.
-     drawable/ic_launcher_backdrop fills the tile edge to edge with colours taken from his tile's own
-     edge pixels - red down the sides and across the top, the pale band at the bottom - so every join
-     is the same colour as the pixel it meets and the background cannot read as a ring. -->
+<!-- MeroPDF Editor's icon: Amr Hassan's artwork, whole, inside the 72 dp safe zone on a backdrop made
+     from his tile's own edge colours, so no launcher shape crops it.
+
+     1.0.6: both layers are the same finished picture (drawable/ic_launcher_icon). A launcher draws
+     the background and then the foreground and gets the icon; a system surface that draws only one
+     layer - the "Open with" row does exactly that - gets the same icon instead of a cropped
+     foreground. The home screen looks unchanged because the picture is the same one it drew before,
+     the artwork at 72 dp of 108 dp on the backdrop. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@drawable/ic_launcher_backdrop" />
-    <foreground>
-        <inset
-            android:drawable="@drawable/ic_launcher_foreground"
-            android:inset="18dp" />
-    </foreground>
+    <background android:drawable="@drawable/ic_launcher_icon" />
+    <foreground android:drawable="@drawable/ic_launcher_icon" />
 </adaptive-icon>
