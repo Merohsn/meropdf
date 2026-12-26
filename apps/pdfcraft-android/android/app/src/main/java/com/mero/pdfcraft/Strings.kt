@@ -1,4 +1,4 @@
-package io.github.artcraftandroid.pdfcraft
+package com.mero.pdfcraft
 
 import android.content.Context
 import androidx.annotation.PluralsRes
