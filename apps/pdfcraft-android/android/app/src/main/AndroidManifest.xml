@@ -27,11 +27,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PdfCraft">
 
+        <!-- The system "Open with" row resolves an activity's icon, not the application's. It draws the
+             adaptive foreground layer on its own and scales it up, which cropped the artwork. This
+             activity therefore carries a plain bitmap: the same finished picture the launcher shows,
+             which no surface can split into layers or zoom. The application icon above stays adaptive. -->
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
             android:exported="true"
+            android:icon="@drawable/ic_open_with"
             android:launchMode="singleTask"
+            android:roundIcon="@drawable/ic_open_with"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

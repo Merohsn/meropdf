@@ -14,8 +14,8 @@ import numpy as np
 
 TILE = "/workspace/meropdf/fork/assets/app-icon/meropdf-editor-1024.png"
 RES = "/workspace/meropdf/fork/apps/pdfcraft-android/android/app/src/main/res"
-BG_OUT = "/tmp/ic_launcher_backdrop.png"
-FG_OUT = "/tmp/ic_launcher_foreground.png"
+BG_OUT = RES + "/drawable-nodpi/ic_launcher_backdrop.png"
+FG_OUT = RES + "/drawable-nodpi/ic_launcher_foreground.png"
 
 S = 216                 # 108 dp at 2x
 INSET = S // 6          # 18 dp
@@ -122,14 +122,3 @@ rgb[outside] = under[outside]
 rgba = np.dstack([rgb.astype("uint8"), np.where(outside, 0, 255).astype("uint8")])
 Image.fromarray(rgba, "RGBA").save(FG_OUT, "PNG", optimize=True)
 print("foreground", FG_OUT)
-
-# 1.0.6: the icon the app ships is the two layers composed, so that a system surface which draws only
-# one layer of the adaptive icon (the "Open with" row) still shows the whole, uncropped picture.
-from PIL import Image as _Image
-_S = 1024
-_bg = _Image.open(BG_OUT).convert("RGB").resize((_S, _S), _Image.LANCZOS)
-_fg = _Image.open(FG_OUT).convert("RGBA").resize((_S, _S), _Image.LANCZOS)
-_icon = _bg.copy()
-_icon.paste(_fg, (0, 0), _fg)
-_icon.save(RES + "/drawable-nodpi/ic_launcher_icon.png", "PNG", optimize=True)
-print("icon", RES + "/drawable-nodpi/ic_launcher_icon.png")
