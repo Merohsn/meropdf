@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MeroPDF Editor's icon: Amr Hassan's artwork (assets/app-icon/meropdf-editor-1024.png, copied in
-     by the build as drawable/ic_launcher_tile), drawn full bleed so the launcher's mask shapes the
-     artwork's own square. He chose this over the inset version after seeing what the mask cuts: the
-     thin line under EDITOR and the pink band's bottom corners. His call, on his icon. -->
+<!-- MeroPDF Editor's icon, 1.0.5: Amr Hassan's artwork, drawn whole inside the 72 dp safe zone so no
+     launcher shape crops it - circle, squircle, rounded square, teardrop or square.
+     drawable/ic_launcher_foreground is his tile with only the white margin above its rounded top edge
+     made transparent (scripts/make_icon_layers.py), so that margin does not show against the backdrop.
+     drawable/ic_launcher_backdrop fills the tile edge to edge with colours taken from his tile's own
+     edge pixels - red down the sides and across the top, the pale band at the bottom - so every join
+     is the same colour as the pixel it meets and the background cannot read as a ring. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background" />
+    <background android:drawable="@drawable/ic_launcher_backdrop" />
     <foreground>
         <inset
-            android:drawable="@drawable/ic_launcher_tile"
-            android:inset="0dp" />
+            android:drawable="@drawable/ic_launcher_foreground"
+            android:inset="18dp" />
     </foreground>
 </adaptive-icon>
