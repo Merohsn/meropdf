@@ -30,6 +30,7 @@ import org.json.JSONObject
 import android.app.Application
 import android.net.Uri
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
@@ -1194,6 +1195,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     /** Create PDF starts on its own page of sources (photos, files, a scan), as the reference's. */
     fun openCreate() { toolScreen = ToolScreen.Create }
     fun openCrop(doc: OpenDocument) { toolScreen = ToolScreen.Crop(doc) }
+    fun openScreenshot(doc: OpenDocument) { toolScreen = ToolScreen.Screenshot(doc) }
     fun startScan() { toolScreen = ToolScreen.Scan }
 
     /** Recognize text: make scanned pages searchable and selectable. */
@@ -2294,6 +2296,108 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         }
     }
 
+    /** Screenshot tool: the resolution he picked last time (150, 300 or 450 dpi). */
+    var shotDpi by mutableIntStateOf(300)
+
+    /** Screenshot tool: the format he picked last time ("png" or "jpg"). */
+    var shotFormat by mutableStateOf("png")
+
+    /**
+     * Screenshot: [pages] (0-based) at [dpi] device pixels per inch, the whole page or [region] of it
+     * (fractions of the page: left, top, right, bottom), saved to Pictures/MeroPDF or shared. Each
+     * page is drawn in tiles and stitched, so the file really is at that resolution, and the message
+     * says the size it came out at.
+     */
+    fun screenshot(doc: OpenDocument, pages: List<Int>, region: FloatArray?, dpi: Int, ext: String, share: Boolean) =
+        job(text(R.string.msg_busy_screenshot)) { eng ->
+            shotDpi = dpi
+            shotFormat = ext
+            val mime = if (ext == "png") "image/png" else "image/jpeg"
+            val made = mutableListOf<Pair<File, String>>()
+            var w = 0
+            var h = 0
+            for ((n, i) in pages.withIndex()) {
+                if (pages.size > 1) busy = text(R.string.msg_busy_screenshot_page, n + 1, pages.size)
+                val bmp = withContext(eng.renders) { shotBitmap(eng, doc, i, dpi, region) }
+                w = bmp.width
+                h = bmp.height
+                val out = tempFile(ext)
+                withContext(Dispatchers.IO) {
+                    // JPEG has no transparency: put the page on white
+                    val flat = if (ext == "png") bmp else android.graphics.Bitmap.createBitmap(bmp.width, bmp.height, android.graphics.Bitmap.Config.ARGB_8888).also {
+                        val c = android.graphics.Canvas(it)
+                        c.drawColor(android.graphics.Color.WHITE)
+                        c.drawBitmap(bmp, 0f, 0f, null)
+                    }
+                    out.outputStream().use { flat.compress(if (ext == "png") android.graphics.Bitmap.CompressFormat.PNG else android.graphics.Bitmap.CompressFormat.JPEG, 95, it) }
+                    if (flat !== bmp) flat.recycle()
+                    bmp.recycle()
+                }
+                val tag = if (region == null) "page_${i + 1}" else "region_${i + 1}"
+                made += out to "${doc.title}_$tag.$ext"
+            }
+            if (share) {
+                val uris = try {
+                    withContext(Dispatchers.IO) { files.shareableAll(made) }
+                } finally {
+                    made.forEach { it.first.delete() }
+                }
+                intents.trySend(Intent.createChooser(sendIntent(uris, mime), null))
+            } else {
+                withContext(Dispatchers.IO) {
+                    for ((f, name) in made) {
+                        files.saveToPictures(f, name, mime)
+                        f.delete()
+                    }
+                }
+                tell(plural(R.plurals.msg_screenshots_saved, made.size, made.size, w, h))
+            }
+        }
+
+    /**
+     * The page, or [region] of it, at [dpi], drawn in tiles of [SHOT_TILE] px and stitched into one
+     * image: the renderer caps a whole-page raster, and a 450 dpi page is too big to hold at once on
+     * most phones. A size the phone cannot allocate comes back smaller rather than failing.
+     */
+    private suspend fun shotBitmap(eng: Engine, doc: OpenDocument, page: Int, dpi: Int, region: FloatArray?): android.graphics.Bitmap {
+        val info = doc.info.pages.getOrNull(page) ?: error(text(R.string.shot_page_missing, page + 1))
+        var scale = dpi / 72f
+        while (true) {
+            val x0 = ((region?.get(0) ?: 0f) * info.width * scale).toInt().coerceAtLeast(0)
+            val y0 = ((region?.get(1) ?: 0f) * info.height * scale).toInt().coerceAtLeast(0)
+            val w = (((region?.get(2) ?: 1f) * info.width * scale).toInt() - x0).coerceAtLeast(1)
+            val h = (((region?.get(3) ?: 1f) * info.height * scale).toInt() - y0).coerceAtLeast(1)
+            val out = try {
+                android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+            } catch (e: OutOfMemoryError) {
+                null
+            }
+            if (out != null) {
+                val canvas = android.graphics.Canvas(out)
+                var y = 0
+                while (y < h) {
+                    var x = 0
+                    while (x < w) {
+                        val tw = minOf(SHOT_TILE, w - x)
+                        val th = minOf(SHOT_TILE, h - y)
+                        val img = eng.session.renderPage(
+                            doc.id, page.toUInt(), scale,
+                            com.mero.pdfcraft.core.TileRect((x0 + x).toUInt(), (y0 + y).toUInt(), tw.toUInt(), th.toUInt()),
+                        ).toBitmap()
+                        canvas.drawBitmap(img, x.toFloat(), y.toFloat(), null)
+                        img.recycle()
+                        x += SHOT_TILE
+                    }
+                    y += SHOT_TILE
+                }
+                return out
+            }
+            // too big for this phone: render smaller rather than fail
+            if (scale < 1.2f) error(text(R.string.msg_screenshot_no_memory))
+            scale *= 0.7f
+        }
+    }
+
     /** Create PDF from picked files (images, text, Office documents, PDFs), combined in order, then open it. */
     private fun createFrom(picked: List<Uri>) = job(text(R.string.msg_busy_creating_pdf)) { eng ->
         // at most 12 files at once, as the reference allows
@@ -3046,6 +3150,9 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
 
 /** The most files Create PDF converts at once. */
 private const val MAX_CREATE_FILES = 12
+
+/** Side of the square tiles a screenshot page is drawn in, in pixels at the screenshot's scale. */
+private const val SHOT_TILE = 1024
 
 /** A green banner saying a job worked, with the way to undo it. */
 class SuccessBanner(val text: String, val undo: (() -> Unit)?)

@@ -1227,4 +1227,22 @@
     <string name="service_action_forward">Forward 15 seconds</string>
     <!-- Translator note: notification button that stops reading aloud -->
     <string name="service_action_stop">Stop</string>
+
+    <!-- Screenshot: the page as he sees it, a region of it, or a range of pages, as an image. -->
+    <string name="common_tool_screenshot">Screenshot</string>
+    <string name="shot_current_page">Current page</string>
+    <string name="shot_region">Region</string>
+    <string name="shot_range">Page range</string>
+    <string name="shot_from_page">From page</string>
+    <string name="shot_to_page">To page</string>
+    <string name="shot_resolution">Resolution</string>
+    <string name="shot_format">Format</string>
+    <string name="shot_page_missing">Page %1$d is not there.</string>
+    <string name="msg_busy_screenshot">Saving the screenshot…</string>
+    <string name="msg_busy_screenshot_page">Page %1$d of %2$d…</string>
+    <string name="msg_screenshot_no_memory">There is not enough memory to save that at this resolution. Try a lower one.</string>
+    <plurals name="msg_screenshots_saved">
+        <item quantity="one">%1$d screenshot saved, %2$d × %3$d px</item>
+        <item quantity="other">%1$d screenshots saved, %2$d × %3$d px</item>
+    </plurals>
 </resources>

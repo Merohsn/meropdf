@@ -401,6 +401,7 @@ fun ToolScreenHost(vm: AppViewModel, screen: ToolScreen) {
         is ToolScreen.Protect -> ProtectScreen(vm, screen.doc)
         is ToolScreen.Crop -> CropScreen(vm, screen.doc)
         is ToolScreen.Export -> ExportScreen(vm, screen.doc)
+        is ToolScreen.Screenshot -> ScreenshotScreen(vm, screen.doc)
         ToolScreen.Scan -> ScanScreen(vm)
         ToolScreen.Create -> CreateSourcesScreen(vm)
     }
@@ -863,6 +864,130 @@ private fun ScanPhoto(thumb: ImageBitmap, corners: FloatArray, modifier: Modifie
                     drawCircle(Color.White, 11.dp.toPx(), point(corners, i))
                     drawCircle(c.accent, 11.dp.toPx(), point(corners, i), style = Stroke(2.5.dp.toPx()))
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Screenshot: the page he is on, a region he drags, or a range of pages, as PNG or JPEG at 150, 300
+ * or 450 dpi, saved to Pictures/MeroPDF. The capture is the page as he sees it: markup annotations
+ * and form fills are drawn by the engine, the app's own sticky-note icons are not.
+ */
+@Composable
+fun ScreenshotScreen(vm: AppViewModel, doc: OpenDocument) {
+    val c = pdfColors
+    val pageCount = doc.info.pages.size
+    var mode by remember { mutableStateOf(0) }
+    var dpi by remember { mutableStateOf(vm.shotDpi) }
+    var format by remember { mutableStateOf(if (vm.shotFormat == "png") 0 else 1) }
+    var from by remember { mutableStateOf(doc.viewer.currentPage + 1) }
+    var to by remember { mutableStateOf((doc.viewer.currentPage + 1).coerceAtMost(pageCount)) }
+    var rect by remember { mutableStateOf(floatArrayOf(0.08f, 0.08f, 0.92f, 0.92f)) }
+    val ext = if (format == 0) "png" else "jpg"
+    val pages = if (mode == 2) ((from - 1)..(to - 1)).filter { it in 0 until pageCount } else listOf(doc.viewer.currentPage)
+    ToolPage(
+        stringResource(R.string.common_tool_screenshot),
+        { vm.toolScreen = null },
+        stringResource(R.string.common_save),
+        pages.isNotEmpty(),
+        { vm.screenshot(doc, pages, if (mode == 1) rect else null, dpi, ext, false) },
+    ) {
+        ToolChoice(mode == 0, stringResource(R.string.shot_current_page), null) { mode = 0 }
+        ToolChoice(mode == 1, stringResource(R.string.shot_region), null) { mode = 1 }
+        ToolChoice(mode == 2, stringResource(R.string.shot_range), null) { mode = 2 }
+        if (mode == 1) RegionPicker(vm, doc, rect) { rect = it }
+        if (mode == 2) {
+            Stepper(stringResource(R.string.shot_from_page), from, 1, to) { from = it }
+            Stepper(stringResource(R.string.shot_to_page), to, from, pageCount) { to = it }
+        }
+        Spacer(Modifier.height(14.dp))
+        Text(stringResource(R.string.shot_resolution), color = c.textSecondary, fontSize = 14.sp, modifier = Modifier.padding(start = 20.dp, bottom = 4.dp))
+        listOf(150, 300, 450).forEach { d -> ToolChoice(dpi == d, "$d dpi", null) { dpi = d } }
+        Spacer(Modifier.height(10.dp))
+        Text(stringResource(R.string.shot_format), color = c.textSecondary, fontSize = 14.sp, modifier = Modifier.padding(start = 20.dp, bottom = 4.dp))
+        ToolChoice(format == 0, stringResource(R.string.tools_format_png), null) { format = 0 }
+        ToolChoice(format == 1, stringResource(R.string.tools_format_jpeg), null) { format = 1 }
+    }
+}
+
+/** A label with a minus and a plus around a number, kept between [min] and [max]. */
+@Composable
+private fun Stepper(label: String, value: Int, min: Int, max: Int, onChange: (Int) -> Unit) {
+    val c = pdfColors
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = c.text, fontSize = 16.sp, modifier = Modifier.weight(1f))
+        Text(
+            "\u2212", color = if (value > min) c.label else c.textSecondary.copy(alpha = 0.4f), fontSize = 22.sp,
+            modifier = Modifier.clickable(enabled = value > min) { onChange((value - 1).coerceAtLeast(min)) }.padding(horizontal = 16.dp, vertical = 4.dp),
+        )
+        Text("$value", color = c.text, fontSize = 17.sp, modifier = Modifier.width(36.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Text(
+            "+", color = if (value < max) c.label else c.textSecondary.copy(alpha = 0.4f), fontSize = 22.sp,
+            modifier = Modifier.clickable(enabled = value < max) { onChange((value + 1).coerceAtMost(max)) }.padding(horizontal = 16.dp, vertical = 4.dp),
+        )
+    }
+}
+
+/** The page with a box he drags out on it: the part of the page the screenshot keeps. */
+@Composable
+private fun RegionPicker(vm: AppViewModel, doc: OpenDocument, rect: FloatArray, onRect: (FloatArray) -> Unit) {
+    val c = pdfColors
+    val page = doc.viewer.currentPage
+    var bitmap by remember(page) { mutableStateOf<ImageBitmap?>(null) }
+    val p = doc.info.pages.getOrNull(page)
+    LaunchedEffect(page) {
+        val eng = vm.engine ?: return@LaunchedEffect
+        val info = p ?: return@LaunchedEffect
+        val scale = 1200f / maxOf(info.width, info.height).coerceAtLeast(1f)
+        bitmap = runCatching { withContext(eng.thumbnails) { eng.session.renderPage(doc.id, page.toUInt(), scale, null).toBitmap().asImageBitmap() } }.getOrNull()
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth().height(320.dp).background(c.desk), contentAlignment = Alignment.Center) {
+        val info = p ?: return@BoxWithConstraints
+        val ratio = info.width / info.height.coerceAtLeast(1f)
+        val margin = 12f
+        val boxW = minOf(maxWidth.value - 2 * margin, (maxHeight.value - 2 * margin) * ratio).coerceAtLeast(1f)
+        val boxH = boxW / ratio
+        val density = LocalDensity.current
+        val wPx = with(density) { boxW.dp.toPx() }
+        val hPx = with(density) { boxH.dp.toPx() }
+        val mPx = with(density) { margin.dp.toPx() }
+        Box(
+            Modifier.size((boxW + 2 * margin).dp, (boxH + 2 * margin).dp).pointerInput(page) {
+                var anchor: Offset? = null
+                detectDragGestures(
+                    onDragStart = { o ->
+                        anchor = Offset(((o.x - mPx) / wPx).coerceIn(0f, 1f), ((o.y - mPx) / hPx).coerceIn(0f, 1f))
+                    },
+                    onDragEnd = { anchor = null },
+                ) { change, _ ->
+                    change.consume()
+                    val a = anchor ?: return@detectDragGestures
+                    val x = ((change.position.x - mPx) / wPx).coerceIn(0f, 1f)
+                    val y = ((change.position.y - mPx) / hPx).coerceIn(0f, 1f)
+                    val l = minOf(a.x, x)
+                    val r = maxOf(a.x, x)
+                    val t = minOf(a.y, y)
+                    val b = maxOf(a.y, y)
+                    if (r - l > 0.02f && b - t > 0.02f) onRect(floatArrayOf(l, t, r, b))
+                }
+            },
+        ) {
+            Box(Modifier.padding(margin.dp).fillMaxSize().background(Color.White)) {
+                bitmap?.let { Image(it, null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds) }
+            }
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                val l = mPx + rect[0] * wPx
+                val t = mPx + rect[1] * hPx
+                val r = mPx + rect[2] * wPx
+                val b = mPx + rect[3] * hPx
+                val shade = Color(0x77000000)
+                // everything outside the box is dimmed, so the part kept stands out
+                drawRect(shade, topLeft = Offset(mPx, mPx), size = Size(wPx, (t - mPx).coerceAtLeast(0f)))
+                drawRect(shade, topLeft = Offset(mPx, b), size = Size(wPx, (mPx + hPx - b).coerceAtLeast(0f)))
+                drawRect(shade, topLeft = Offset(mPx, t), size = Size((l - mPx).coerceAtLeast(0f), (b - t).coerceAtLeast(0f)))
+                drawRect(shade, topLeft = Offset(r, t), size = Size((mPx + wPx - r).coerceAtLeast(0f), (b - t).coerceAtLeast(0f)))
+                drawRect(c.toolAccent, topLeft = Offset(l, t), size = Size(r - l, b - t), style = Stroke(width = 2.dp.toPx()))
             }
         }
     }
