@@ -10,8 +10,8 @@
   few, many). A string left out shows in English.
 -->
 <resources>
-    <string name="app_name" translatable="false">MeroPDF</string>
-    <string name="open_with">Open in MeroPDF</string>
+    <string name="app_name" translatable="false">MeroPDF Editor</string>
+    <string name="open_with">Open in MeroPDF Editor</string>
 
     <!-- Shared: buttons and words used on many screens -->
     <string name="common_ok">OK</string>
