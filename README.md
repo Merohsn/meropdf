@@ -1,3 +1,13 @@
+MeroPDF
+=======
+
+MeroPDF is Amr Hassan's Android PDF reader and editor, built on PdfCraft for Android
+(https://github.com/bearcraft-studios/pdfcraft-android, MIT OR Apache-2.0) and its Rust
+PDF engine. The interface is PdfCraft for Android's; the name, the package and the links
+are MeroPDF's. See NOTICE for what this fork changes.
+
+Everything below describes the upstream project.
+
 <p align="center">
   <img src="assets/app-icon/pdfcraft-1024.png" alt="PdfCraft's app icon" width="128">
 </p>
@@ -10,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://f-droid.org/en/packages/io.github.artcraftandroid.pdfcraft/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="60"></a>
+  <a href="https://f-droid.org/en/packages/com.mero.pdfcraft/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="60"></a>
   <a href="https://github.com/artcraft-android/pdfcraft-android/releases"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="60"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/artcraft-android/pdfcraft-android"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="60"></a>
   <br><sub>Each release has two APKs: the plain one for most phones, the <code>-armeabi-v7a</code> one for 32-bit ARM phones.</sub>

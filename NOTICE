@@ -60,3 +60,14 @@ Required notices:
 Vendored (vendor/, patched; see vendor/README.md):
 - hayro 0.7.1 — Apache-2.0 OR MIT, Copyright the hayro authors (licence files kept in vendor/hayro).
 - hayro-interpret 0.7.0 — Apache-2.0 OR MIT, Copyright the hayro authors (LICENSE-APACHE, LICENSE-MIT kept in vendor/hayro-interpret).
+
+Modifications in this fork
+
+This repository is a modified fork of PdfCraft for Android: MeroPDF
+(https://github.com/Merohsn/meropdf), maintained by Amr Hassan, 2026.
+
+Files changed from the original: the application id, the app name and the
+user-facing name in the interface, the links to this repository, the version
+number, and the export folder name. The PDF engine, the vendored crates and
+all third-party material are unchanged. The copyright, licence and notice
+files above are kept as they were.

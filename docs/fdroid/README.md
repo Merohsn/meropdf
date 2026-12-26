@@ -5,8 +5,8 @@ builds each tagged release from source and checks it is byte-for-byte the APK on
 then ships ours (signed with our key), so people can move between F-Droid and GitHub builds without
 reinstalling.
 
-`io.github.artcraftandroid.pdfcraft.yml` is the recipe for
-[fdroiddata](https://gitlab.com/fdroid/fdroiddata) (`metadata/io.github.artcraftandroid.pdfcraft.yml`).
+`com.mero.pdfcraft.yml` is the recipe for
+[fdroiddata](https://gitlab.com/fdroid/fdroiddata) (`metadata/com.mero.pdfcraft.yml`).
 The store listing (title, descriptions, changelogs, icon, screenshots) is in
 `fastlane/metadata/android/en-US/` at the repository root; F-Droid reads it from there.
 
