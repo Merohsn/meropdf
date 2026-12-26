@@ -846,4 +846,27 @@
     <string name="service_action_back">رجوع ١٥ ثانية</string>
     <string name="service_action_forward">تقديم ١٥ ثانية</string>
     <string name="service_action_stop">إيقاف</string>
+
+    <!-- لقطة الشاشة: الصفحة كما يراها، أو جزء منها، أو نطاق من الصفحات، كصورة. -->
+    <string name="common_tool_screenshot">لقطة شاشة</string>
+    <string name="shot_current_page">الصفحة الحالية</string>
+    <string name="shot_region">منطقة</string>
+    <string name="shot_range">نطاق الصفحات</string>
+    <string name="shot_from_page">من الصفحة</string>
+    <string name="shot_to_page">إلى الصفحة</string>
+    <string name="shot_resolution">الدقة</string>
+    <string name="shot_format">الصيغة</string>
+    <string name="shot_page_missing">الصفحة %1$d غير موجودة.</string>
+    <string name="home_about_screenshot">احفظ الصفحة الحالية، أو جزءًا منها، أو نطاقًا من الصفحات كصورة PNG أو JPEG.</string>
+    <string name="msg_busy_screenshot">جارٍ حفظ اللقطة…</string>
+    <string name="msg_busy_screenshot_page">الصفحة %1$d من %2$d…</string>
+    <string name="msg_screenshot_no_memory">لا توجد ذاكرة كافية للحفظ بهذه الدقة. جرّب دقة أقل.</string>
+    <plurals name="msg_screenshots_saved">
+        <item quantity="zero">تم حفظ %1$d لقطة، %2$d × %3$d بكسل</item>
+        <item quantity="one">تم حفظ %1$d لقطة، %2$d × %3$d بكسل</item>
+        <item quantity="two">تم حفظ %1$d لقطة، %2$d × %3$d بكسل</item>
+        <item quantity="few">تم حفظ %1$d لقطات، %2$d × %3$d بكسل</item>
+        <item quantity="many">تم حفظ %1$d لقطة، %2$d × %3$d بكسل</item>
+        <item quantity="other">تم حفظ %1$d لقطة، %2$d × %3$d بكسل</item>
+    </plurals>
 </resources>
