@@ -1230,6 +1230,7 @@
 
     <!-- Screenshot: the page as he sees it, a region of it, or a range of pages, as an image. -->
     <string name="common_tool_screenshot">Screenshot</string>
+    <string name="home_about_screenshot">Save the page you are on, a part of it, or a range of pages as a PNG or JPEG image.</string>
     <string name="shot_current_page">Current page</string>
     <string name="shot_region">Region</string>
     <string name="shot_range">Page range</string>

@@ -2821,6 +2821,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             FileTool.Export -> openExport(doc)
             FileTool.Protect -> openProtect(doc)
             FileTool.Crop -> openCrop(doc)
+            FileTool.Screenshot -> openScreenshot(doc)
             FileTool.Ocr -> recognizeText(doc)
         }
     }
