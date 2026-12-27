@@ -9,9 +9,9 @@ plate, with no shadow. The same treatment carries to the artwork he sent that ev
 
   PLATE  rgb(255,255,255) - pure white, edge to edge. 1.0.10 sat the art on rgb(250,250,251), which
          reads as grey next to his white; he asked for a pure solid white plate.
-  ART    whole and uncropped, fitted to the canvas by its height at 1.00, centred: the largest the
-         drawing goes on a square canvas with nothing trimmed. The plate shows white at the sides; the
-         drawing meets the top and bottom edges. His master is a
+  ART    whole and uncropped, fitted to the canvas by its height at 0.92, centred. His phone's launcher
+         draws this asset for a squircle tile, and he asked for the drawing 20% bigger than what it showed
+         him, so 0.92 is what he sees. It leaves a white margin all round and trims nothing on a squircle. His master is a
          logo on a white field, not a full-bleed card: its own margins are trimmed to the drawing's
          bounding box first, because the empty white around it is not part of the drawing and would
          shrink it back to the size he already called too small. The drawing itself loses nothing.
@@ -46,7 +46,7 @@ ROUND_SAFE = 1.0
 # The drawing's height as a fraction of the canvas: the rest is his solid white plate, edge to edge. 1.00 is as large
 # as the drawing goes on a square canvas without cropping any of it - he chose exactly this on 27 December 2026, after
 # being shown that the wordmark is what caps it at 1.00 and that dropping it would allow 30-42% more.
-ART = 1.00
+ART = 0.92
 PLATE = (255, 255, 255)
 
 
@@ -82,7 +82,9 @@ def build():
     plate = Image.new("RGBA", (N, N), PLATE + (255,))
     finished = Image.alpha_composite(plate, fg).convert("RGB")
 
-    # The round icon: the same drawing, sized so the circle mask takes nothing off it.
+    # The round icon: the same composition as the square one. A separate, smaller round drawing was shipped in 1.0.15
+    # and he photographed the icon looking smaller than the sheet: his launcher draws roundIcon for a squircle tile.
+    # One size for every shape beats a second asset that some launchers pick and others ignore.
     rh = round_height(piece)
     rw = int(round(piece.width * rh / piece.height))
     round_art = piece.resize((rw, rh), Image.LANCZOS)
@@ -97,9 +99,6 @@ def main():
     out = {
         "ic_launcher_backdrop.png": plate.resize((216, 216), Image.LANCZOS),
         "ic_launcher_foreground.png": fg,
-        "ic_launcher_round_backdrop.png": plate.resize((216, 216), Image.LANCZOS),
-        "ic_launcher_round_foreground.png": round_fg,
-        "ic_round_mark.png": round_finished,
         "ic_app_mark.png": finished,
         "ic_splash_mark.png": finished,
         "ic_open_with.png": finished.resize((512, 512), Image.LANCZOS),

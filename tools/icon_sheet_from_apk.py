@@ -65,6 +65,18 @@ def main():
     inner = int(round(1024 * (108 - 2 * (inset or 0)) / 108.0)); off = (1024 - inner) // 2
     canvas.alpha_composite(foreground.resize((inner, inner), Image.LANCZOS), (off, off))
     view = canvas.crop((off, off, off + inner, off + inner))
+
+    # The round icon is its own adaptive icon in this APK: a drawing sized to clear the circle. A round launcher draws
+    # that one, not the square icon under a circular mask, so the circle tile below uses it.
+    round_canvas = None
+    try:
+        round_backdrop = png(z, res("drawable", "ic_launcher_round_backdrop"))
+        round_foreground = png(z, res("drawable", "ic_launcher_round_foreground"))
+        round_canvas = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+        round_canvas.alpha_composite(round_backdrop.resize((1024, 1024), Image.LANCZOS))
+        round_canvas.alpha_composite(round_foreground.resize((inner, inner), Image.LANCZOS), (off, off))
+    except Exception as e:
+        print("no separate round icon in this APK:", e)
     print("foreground inset in this APK:", inset, "dp")
 
     W, H = 1260, 760
@@ -80,11 +92,13 @@ def main():
         y += 26
         x = 26
         for shape in MASKS:
-            tile = canvas.resize((150, 150), Image.LANCZOS)
+            source = round_canvas if (shape == "circle" and round_canvas is not None) else canvas
+            tile = source.resize((150, 150), Image.LANCZOS)
             tile.putalpha(S.mask_for(shape, 150))
             d.rectangle((x - 6, y - 6, x + 156, y + 156), fill=wallpaper)
             sheet.paste(tile, (x, y), tile)
-            d.text((x, y + 158), shape, font=ImageFont.truetype(F, 14), fill=(110, 110, 110))
+            label = shape + " (round icon)" if (shape == "circle" and round_canvas is not None) else shape
+            d.text((x, y + 158), label, font=ImageFont.truetype(F, 14), fill=(110, 110, 110))
             x += 226
         y += 190
 
