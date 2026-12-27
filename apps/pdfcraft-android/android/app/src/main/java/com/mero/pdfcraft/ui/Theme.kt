@@ -1,4 +1,4 @@
-package com.mero.pdfcraft.ui
+﻿package com.mero.pdfcraft.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
@@ -96,7 +96,7 @@ val LightPdfColors = PdfColors(
     accent = Color(0xFF147AF3),
     onAccent = Color(0xFFFFFFFF),
     button = Color(0xFF0265DC),
-    red = Color(0xFFD7373F),
+    red = Color(0xFFB63546),
     scrim = Color(0x66000000),
     toast = Color(0xFF474747),
     onToast = Color(0xFFFFFFFF),

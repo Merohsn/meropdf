@@ -1,7 +1,8 @@
-package com.mero.pdfcraft.ui.home
+﻿package com.mero.pdfcraft.ui.home
 
 import com.mero.pdfcraft.ui.safeTopPadding
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -63,6 +64,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.annotation.StringRes
@@ -442,6 +444,13 @@ private fun About(vm: AppViewModel) {
     val c = pdfColors
     val clipboard = LocalClipboardManager.current
     val uri = LocalUriHandler.current
+    // His mark, from the same asset the launcher icon is built from (build.gradle.kts copies
+    // assets/app-icon/meropdf-editor-1024.png to drawable-nodpi/ic_launcher_tile.png).
+    Image(
+        painterResource(R.drawable.ic_launcher_tile), null,
+        modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 4.dp).size(72.dp)
+            .clip(RoundedCornerShape(16.dp)),
+    )
     Section(stringResource(R.string.home_section_about))
     val version = stringResource(R.string.home_version, vm.appVersion, com.mero.pdfcraft.core.engineVersion())
     val copied = stringResource(R.string.home_version_copied)

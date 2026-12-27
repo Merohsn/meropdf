@@ -1,4 +1,4 @@
-package com.mero.pdfcraft
+﻿package com.mero.pdfcraft
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -92,7 +92,7 @@ class ReadAloudService : Service() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         return Notification.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.ic_stat_read_aloud)
+            .setSmallIcon(R.drawable.ic_stat_meropdf)
             .setContentTitle(title)
             .setContentText(getString(if (playing) R.string.service_notification_reading else R.string.service_notification_paused))
             .setContentIntent(open)
