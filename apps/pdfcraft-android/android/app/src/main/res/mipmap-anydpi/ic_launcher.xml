@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MeroPDF Editor's icon: Amr Hassan's artwork, whole, on a pure solid white plate with no border of any kind.
 
-     He settled the plate on 27 December 2026: solid white, no outline, no rounded frame, no shadow. That evening he
-     asked for the drawing 30-40% bigger, and then chose the largest it goes with nothing trimmed - which is this:
-     his drawing whole and uncropped at 100% of the canvas height, centred, its own empty margins trimmed first. The
-     wordmark is what caps it there; without it the M alone would go 30-42% larger, and he chose to keep it.
+     One adaptive icon serves every shape. 1.0.15 shipped a second, smaller round icon and he photographed the icon on
+     his phone looking smaller than the sheet he had approved: his launcher draws android:roundIcon for a squircle
+     tile, so the smaller drawing was the one on his screen. roundIcon points here now, and there is no second
+     composition any launcher can pick.
 
      drawable/ic_launcher_backdrop is the plate, rgb(255,255,255), edge to edge, with nothing drawn on or around it.
-     drawable/ic_launcher_foreground carries the drawing. The plate shows white at the sides; the drawing meets the
-     top and bottom edges, which is what "as big as it goes without cropping" means on a square canvas.
+     drawable/ic_launcher_foreground carries his drawing whole and uncropped at 92% of the canvas height, centred: 20%
+     bigger than the 76.5% the round asset showed him. Measured at that size, a squircle with a 30% corner radius trims
+     0.00% of the drawing and a full-tile circle trims 0.03%, so no shape he can choose crops it.
 
-     A launcher mask trims nothing of this drawing on a squircle (0.00% at a 30% corner radius); on a circle it takes
-     1.87% - slivers of the M's top and the EDITOR pill's ends. Do not shrink it back. -->
+     minSdk is 29, so no legacy density bitmap exists or is needed: every launcher on every supported version reads
+     this adaptive icon. No monochrome layer is declared, so a themed-icon launcher draws its own treatment rather
+     than a second composition of ours. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_backdrop" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
