@@ -447,7 +447,7 @@ private fun About(vm: AppViewModel) {
     // His mark, from the same asset the launcher icon is built from (build.gradle.kts copies
     // assets/app-icon/meropdf-editor-1024.png to drawable-nodpi/ic_launcher_tile.png).
     Image(
-        painterResource(R.drawable.ic_launcher_tile), null,
+        painterResource(R.drawable.ic_app_mark), null,
         modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 4.dp).size(72.dp)
             .clip(RoundedCornerShape(16.dp)),
     )
