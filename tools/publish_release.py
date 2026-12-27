@@ -8,7 +8,10 @@ T = token()
 OWNER, REPO = "Merohsn", "meropdf"
 VERSION = sys.argv[1] if len(sys.argv) > 1 else "1.0.1"
 APK = sys.argv[2] if len(sys.argv) > 2 else "/downloads/MeroPDF-Editor-1.0.1-arm64.apk"
-NAME = os.path.basename(APK)
+# The asset is named after the app, whatever the file on disk is called: pdfcraft-android-*.apk reached his file
+# manager and he was right that it is not the app's name. The ABI is arm64 unless the file says otherwise.
+ARCH = "armeabi-v7a" if "armeabi-v7a" in os.path.basename(APK) else "arm64"
+NAME = "MeroPDF-Editor-%s-%s.apk" % (VERSION, ARCH)
 
 
 def api(m, p, b=None):

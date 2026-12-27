@@ -50,7 +50,8 @@ by GitHub Actions on `Merohsn/meropdf`. Windows lives in `Merohsn/meropdf-window
    and it says so on its face.
 
 9. **Publish.** `python3 tools/publish_release.py <version> <apk>` creates the release with the tag
-   `mero-<version>` and uploads the APK. The tag must not start with a `v`. Then download the asset
+   `mero-<version>` and uploads the APK as `MeroPDF-Editor-<version>-arm64.apk`, whatever the file on disk is
+   called: the name a person downloads is the app's, not the fork's. The tag must not start with a `v`. Then download the asset
    once more and compare its sha256 with the file you built: the APKs are about 50 MB, over the
    chat attachment limit, so the release link is how the user gets it.
 
