@@ -38,6 +38,11 @@ RES = os.path.join(ROOT, "apps", "pdfcraft-android", "android", "app", "src", "m
                    "drawable-nodpi")
 
 N = 1024
+# A round launcher masks the whole 108 dp tile with a circle, which is the circle he was shown when he said the round
+# icon was cropped. A drawing that must not be trimmed by it has to fit inside that circle corner and all, so its
+# height is the circle's diameter divided by the drawing's own diagonal ratio. (A launcher that masked tighter than the
+# tile, down to the 72 dp safe zone, would need the drawing at 51% instead of 77%; none of the ones this ships for do.)
+ROUND_SAFE = 1.0
 # The drawing's height as a fraction of the canvas: the rest is his solid white plate, edge to edge. 1.00 is as large
 # as the drawing goes on a square canvas without cropping any of it - he chose exactly this on 27 December 2026, after
 # being shown that the wordmark is what caps it at 1.00 and that dropping it would allow 30-42% more.
@@ -52,6 +57,13 @@ def drawing(master):
     ink = (a.sum(axis=2) < 720)
     ys, xs = np.nonzero(ink)
     return master.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+
+
+def round_height(piece):
+    """The tallest the drawing goes with its whole bounding box inside the round mask's circle."""
+    ratio = piece.width / piece.height
+    diameter = N * ROUND_SAFE
+    return int(diameter / (1.0 + ratio * ratio) ** 0.5 * 0.98)
 
 
 def build():
@@ -69,14 +81,25 @@ def build():
 
     plate = Image.new("RGBA", (N, N), PLATE + (255,))
     finished = Image.alpha_composite(plate, fg).convert("RGB")
-    return finished, fg, plate.convert("RGB")
+
+    # The round icon: the same drawing, sized so the circle mask takes nothing off it.
+    rh = round_height(piece)
+    rw = int(round(piece.width * rh / piece.height))
+    round_art = piece.resize((rw, rh), Image.LANCZOS)
+    round_fg = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    round_fg.paste(round_art.convert("RGBA"), ((N - rw) // 2, (N - rh) // 2))
+    round_finished = Image.alpha_composite(plate, round_fg).convert("RGB")
+    return finished, fg, plate.convert("RGB"), round_finished, round_fg
 
 
 def main():
-    finished, fg, plate = build()
+    finished, fg, plate, round_finished, round_fg = build()
     out = {
         "ic_launcher_backdrop.png": plate.resize((216, 216), Image.LANCZOS),
         "ic_launcher_foreground.png": fg,
+        "ic_launcher_round_backdrop.png": plate.resize((216, 216), Image.LANCZOS),
+        "ic_launcher_round_foreground.png": round_fg,
+        "ic_round_mark.png": round_finished,
         "ic_app_mark.png": finished,
         "ic_splash_mark.png": finished,
         "ic_open_with.png": finished.resize((512, 512), Image.LANCZOS),
@@ -95,6 +118,9 @@ def main():
              100 * (xs.max() - xs.min() + 1) / N))
     print("plate colour:", plate.getpixel((0, 0)), "art layer %d px wide, %d px tall on a %d canvas"
           % (fg.getbbox()[2] - fg.getbbox()[0], fg.getbbox()[3] - fg.getbbox()[1], N))
+    print("round icon: art %d x %d, %.1f%% of the square icon's drawing"
+          % (round_fg.getbbox()[2] - round_fg.getbbox()[0], round_fg.getbbox()[3] - round_fg.getbbox()[1],
+             100.0 * (round_fg.getbbox()[3] - round_fg.getbbox()[1]) / (fg.getbbox()[3] - fg.getbbox()[1])))
 
 
 if __name__ == "__main__":
