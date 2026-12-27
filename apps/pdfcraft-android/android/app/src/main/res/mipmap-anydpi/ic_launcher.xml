@@ -1,20 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MeroPDF Editor's icon: Amr Hassan's artwork, whole, on a pure solid white plate.
+<!-- MeroPDF Editor's icon: Amr Hassan's artwork, whole, on a pure solid white plate with no border of any kind.
 
-     He settled this on 27 December 2026. Three sizes were put in front of him at 192 px on his
-     phone's squircle, on a circle and at 48 px, and he picked A: his artwork at its own size,
-     exactly as his master has it.
+     He settled this on 27 December 2026 and added the plate condition that evening: solid white background,
+     without borders. drawable/ic_launcher_backdrop is that plate, rgb(255,255,255), edge to edge, with nothing
+     drawn on or around it - no outline, no rounded frame, no shadow. drawable/ic_launcher_foreground carries his
+     drawing whole and uncropped, at 88% of the canvas height and centred, so white shows on all four sides and the
+     drawing never runs off the plate's edge. His master's own empty margins are trimmed first, so the drawing is as
+     large as the plate takes it rather than shrunk by the white field it arrived on.
 
-     drawable/ic_launcher_backdrop is the plate, rgb(255,255,255), edge to edge; 1.0.10 used
-     rgb(250,250,251), which reads as grey next to his white. drawable/ic_launcher_foreground carries
-     his card at 100% of the 108 dp canvas, whole and uncropped, his red untouched, its own corner
-     radius of 19.1% of its side, and no shadow. 1.0.10 had it at 79.7% with a drop shadow, and he
-     said the artwork was too small.
-
-     A launcher mask trims the card's four rounded corners - a little on a squircle, more on a
-     circle - which is what any square icon gets from a round launcher. His lettering and everything
-     inside the card are never cut, and he chose this size from a sheet that showed exactly that, so
-     do not shrink it back. -->
+     A launcher mask trims the wordmark's ends on a circle, less on a squircle; the M, the pen, the PDF badge and the
+     star always survive. Do not shrink it back: he asked for the artwork bigger than 1.0.10's 79.7%, on white. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_backdrop" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
