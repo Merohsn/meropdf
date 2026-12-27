@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MeroPDF Editor's icon: Amr Hassan's artwork, across the whole 108 dp canvas, on his own white.
+<!-- MeroPDF Editor's icon: Amr Hassan's artwork, complete and uncropped, as a rounded card on a
+     white plate. He settled this design himself on 27 December 2026, sending his own renders of it
+     and saying "use this design": his card at 80% of the plate, his red untouched, a soft shadow
+     under the card.
 
-     1.0.9: no inset. His tile fills the canvas, so his artwork reaches the icon's edges the way he
-     chose, and the only thing a launcher shape cuts is the tile's own outer edge. The 1.0.5-1.0.8
-     inset put the tile across the central 72 dp only, which is right for a launcher that crops the
-     canvas to that viewport and a white card with visible edges for anything that draws the layer at
-     the icon box - which is what his phone does.
-     drawable/ic_launcher_backdrop is his white, rgb(227,230,233), edge to edge, so nothing shows
-     through anywhere the tile itself is transparent. -->
+     1.0.9 and the first two attempts at 1.0.10 took his white out and ran his red to the icon's
+     edge. That was wrong: the white plate is part of his picture.
+
+     drawable/ic_launcher_backdrop is the plate, rgb(250,250,251), edge to edge, so a launcher shape
+     cuts white and nothing else. drawable/ic_launcher_foreground carries the card and its shadow at
+     80% of the 108 dp canvas, the size his own circle render shows: the card's rounded corners just
+     meet a circular mask, and no part of his artwork is cut by any shape. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_backdrop" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
