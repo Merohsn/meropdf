@@ -24,12 +24,14 @@ radius trims 0.002% of the drawing's ink (nothing anyone can see), and a full ci
 is the two ends of the wordmark. He uses the squircle; the circle figure is what a round-icon setting
 would cost, and at 0.96 it would be 0.62% instead.
 
-LEGACY  the same picture as a plain bitmap in mipmap-mdpi through mipmap-xxxhdpi, the drawing at 0.94 of
-        each bitmap so that a rounded box or a hair of rounding cannot cut it. It is there for surfaces
-        that want a finished picture rather than an adaptive icon's layers. Note that on API 26 and up a
-        consumer asking PackageManager for the app icon still resolves the adaptive icon in mipmap-anydpi
-        ahead of any density bitmap, so these bitmaps do not change what those surfaces draw; see the
-        note in res/mipmap-anydpi/ic_launcher.xml.
+LEGACY  the same finished picture as a plain bitmap in mipmap-mdpi through mipmap-xxxhdpi, at the same
+        100% scale as the adaptive layer. It is there for the surfaces that draw an icon without a mask:
+        they split the adaptive icon into its layers and scale the foreground up, which cut his artwork
+        in Samsung's file manager exactly as it cut it in the system's "Open with" row. android:icon
+        points at these bitmaps and android:roundIcon stays on the adaptive icon, so his launcher keeps
+        the masked tile and everything else gets a finished picture. On API 26 and up a density bitmap is
+        only ever used when a resource name resolves to it, which is why android:icon names these
+        directly rather than sharing the adaptive icon's name.
 
 Writes the app's drawable-nodpi layers and marks, plus the five legacy density bitmaps. Run this, then
 bump the version in apps/pdfcraft-android/android/gradle.properties, commit, push, and dispatch.
@@ -49,9 +51,10 @@ N = 1024
 # as the drawing goes on a square canvas without cropping any of it - he chose exactly this on 27 December 2026, after
 # being shown that the wordmark is what caps it at 1.00 and that dropping it would allow 30-42% more.
 ART = 1.00
-# The drawing's height inside each legacy density bitmap. Four percent of plate on every side: at 48 px that is one
-# pixel, invisible, and it is what keeps a rounded box from cutting the wordmark's ends.
-LEGACY = 0.94
+# The drawing's height inside each legacy density bitmap: the same 100% as the adaptive layer, so the two can never
+# disagree about how big the drawing is. Nothing of the drawing reaches a bitmap corner (the ink starts 13% in from
+# each side and its corners are plate), so a rounded box clips white and never the artwork.
+LEGACY = 1.00
 PLATE = (255, 255, 255)
 
 # density directory -> pixel size of the bitmap
@@ -111,7 +114,7 @@ def main():
     for d, size in LEGACY_SIZES.items():
         dpath = os.path.join(os.path.dirname(RES), d)
         os.makedirs(dpath, exist_ok=True)
-        path = os.path.join(dpath, "ic_launcher.png")
+        path = os.path.join(dpath, "ic_launcher_legacy.png")
         legacy.resize((size, size), Image.LANCZOS).save(path, optimize=True)
         print("wrote", path, (size, size), "RGB")
 

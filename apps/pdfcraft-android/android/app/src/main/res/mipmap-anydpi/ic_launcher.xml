@@ -12,14 +12,18 @@
      size, a squircle with a 30% corner radius trims 0.002% of the drawing and a full-tile circle trims 1.92%, which is
      the two ends of the wordmark; he uses the squircle.
 
-     mipmap-mdpi through mipmap-xxxhdpi also carry the finished picture as a plain bitmap, the drawing at 94% of each so
-     that a rounded box cannot cut it. Those are for surfaces that want a picture rather than an adaptive icon's layers.
-     Be clear about what they do not do: on API 26 and up, anything that asks PackageManager for the app icon resolves
-     this adaptive icon ahead of every density bitmap, so a file manager that draws our icon without a mask still draws
-     these two layers, at 108 dp with no margin, and sees the drawing cut at the edges. minSdk is 29, so that is every
-     consumer here. The only lever on what such a surface draws is ART above - a smaller drawing is the only thing that
-     gives it a margin - so this icon cannot be both the largest the launcher takes and comfortable in a viewer that
-     skips the mask. He chose the largest. -->
+     android:roundIcon points here, and only here: his launcher reads roundIcon for its squircle tiles, so this is the
+     drawing his home screen shows, at the largest size a square canvas takes it.
+
+     android:icon points at mipmap-<density>/ic_launcher_legacy instead, the same finished picture as a plain bitmap.
+     A surface that draws an icon without a mask, Samsung's file manager and the system's "Open with" row among them,
+     does not composite an adaptive icon: it takes the foreground layer and scales it up, which cut his artwork at the
+     edges. A plain bitmap cannot be split into layers or zoomed, so those surfaces get the complete picture. Both
+     routes carry the drawing at 100% of their canvas, so the two can never disagree about how big it is.
+
+     At 100% a squircle mask with a 30% corner radius trims 0.002% of the drawing; a full circle would trim 1.92%,
+     the two ends of the wordmark, which is what a round-icon setting would cost. He uses the squircle.
+     -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_backdrop" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
