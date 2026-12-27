@@ -30,8 +30,9 @@ body = {
     "name": "MeroPDF Editor %s (arm64)" % VERSION,
     "body": ("MeroPDF Editor %s, arm64. PdfCraft for Android's interface and Rust PDF engine, "
              "renamed and repackaged as com.mero.pdfcraft so it installs beside MeroPDF+ and the "
-             "old MeroPDF Editor. Amr Hassan's own artwork as the launcher icon, whole, inside the "
-             "launcher's safe zone. Signed with the MeroPDF key." % VERSION),
+             "old MeroPDF Editor. Amr Hassan's own artwork as the launcher icon, whole and at its "
+             "own size on a pure solid white plate. Signed with the MeroPDF key, so it installs "
+             "over 1.0.10." % VERSION),
     "draft": False,
     "prerelease": True,
 }

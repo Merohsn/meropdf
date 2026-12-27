@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MeroPDF Editor's icon: Amr Hassan's artwork, complete and uncropped, as a rounded card on a
-     white plate. He settled this design himself on 27 December 2026, sending his own renders of it
-     and saying "use this design": his card at 80% of the plate, his red untouched, a soft shadow
-     under the card.
+<!-- MeroPDF Editor's icon: Amr Hassan's artwork, whole, on a pure solid white plate.
 
-     1.0.9 and the first two attempts at 1.0.10 took his white out and ran his red to the icon's
-     edge. That was wrong: the white plate is part of his picture.
+     He settled this on 27 December 2026. Three sizes were put in front of him at 192 px on his
+     phone's squircle, on a circle and at 48 px, and he picked A: his artwork at its own size,
+     exactly as his master has it.
 
-     drawable/ic_launcher_backdrop is the plate, rgb(250,250,251), edge to edge, so a launcher shape
-     cuts white and nothing else. drawable/ic_launcher_foreground carries the card and its shadow at
-     80% of the 108 dp canvas, the size his own circle render shows: the card's rounded corners just
-     meet a circular mask, and no part of his artwork is cut by any shape. -->
+     drawable/ic_launcher_backdrop is the plate, rgb(255,255,255), edge to edge; 1.0.10 used
+     rgb(250,250,251), which reads as grey next to his white. drawable/ic_launcher_foreground carries
+     his card at 100% of the 108 dp canvas, whole and uncropped, his red untouched, its own corner
+     radius of 19.1% of its side, and no shadow. 1.0.10 had it at 79.7% with a drop shadow, and he
+     said the artwork was too small.
+
+     A launcher mask trims the card's four rounded corners - a little on a squircle, more on a
+     circle - which is what any square icon gets from a round launcher. His lettering and everything
+     inside the card are never cut, and he chose this size from a sheet that showed exactly that, so
+     do not shrink it back. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_backdrop" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
