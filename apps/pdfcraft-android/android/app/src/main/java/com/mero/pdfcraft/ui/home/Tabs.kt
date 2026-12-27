@@ -1,4 +1,4 @@
-﻿package com.mero.pdfcraft.ui.home
+package com.mero.pdfcraft.ui.home
 
 import com.mero.pdfcraft.ui.safeTopPadding
 import androidx.activity.compose.BackHandler

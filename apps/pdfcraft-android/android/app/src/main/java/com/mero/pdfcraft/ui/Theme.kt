@@ -1,4 +1,4 @@
-﻿package com.mero.pdfcraft.ui
+package com.mero.pdfcraft.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme

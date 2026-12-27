@@ -1,4 +1,4 @@
-﻿package com.mero.pdfcraft
+package com.mero.pdfcraft
 
 import android.app.Notification
 import android.app.NotificationChannel
