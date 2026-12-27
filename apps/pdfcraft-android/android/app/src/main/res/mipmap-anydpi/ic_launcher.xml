@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MeroPDF Editor's icon: Amr Hassan's artwork, whole, on a pure solid white plate with no border of any kind.
 
-     He settled this on 27 December 2026 and added the plate condition that evening: solid white background,
-     without borders. drawable/ic_launcher_backdrop is that plate, rgb(255,255,255), edge to edge, with nothing
-     drawn on or around it - no outline, no rounded frame, no shadow. drawable/ic_launcher_foreground carries his
-     drawing whole and uncropped, at 88% of the canvas height and centred, so white shows on all four sides and the
-     drawing never runs off the plate's edge. His master's own empty margins are trimmed first, so the drawing is as
-     large as the plate takes it rather than shrunk by the white field it arrived on.
+     He settled the plate on 27 December 2026: solid white, no outline, no rounded frame, no shadow. That evening he
+     asked for the drawing 30-40% bigger, and then chose the largest it goes with nothing trimmed - which is this:
+     his drawing whole and uncropped at 100% of the canvas height, centred, its own empty margins trimmed first. The
+     wordmark is what caps it there; without it the M alone would go 30-42% larger, and he chose to keep it.
 
-     A launcher mask trims the wordmark's ends on a circle, less on a squircle; the M, the pen, the PDF badge and the
-     star always survive. Do not shrink it back: he asked for the artwork bigger than 1.0.10's 79.7%, on white. -->
+     drawable/ic_launcher_backdrop is the plate, rgb(255,255,255), edge to edge, with nothing drawn on or around it.
+     drawable/ic_launcher_foreground carries the drawing. The plate shows white at the sides; the drawing meets the
+     top and bottom edges, which is what "as big as it goes without cropping" means on a square canvas.
+
+     A launcher mask trims nothing of this drawing on a squircle (0.00% at a 30% corner radius); on a circle it takes
+     1.87% - slivers of the M's top and the EDITOR pill's ends. Do not shrink it back. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/ic_launcher_backdrop" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />

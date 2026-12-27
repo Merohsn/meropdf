@@ -9,8 +9,9 @@ plate, with no shadow. The same treatment carries to the artwork he sent that ev
 
   PLATE  rgb(255,255,255) - pure white, edge to edge. 1.0.10 sat the art on rgb(250,250,251), which
          reads as grey next to his white; he asked for a pure solid white plate.
-  ART    whole and uncropped, fitted to the canvas by its height at 0.88, centred, so a white margin
-         shows on all four sides and the drawing never runs off the plate's edge. His master is a
+  ART    whole and uncropped, fitted to the canvas by its height at 1.00, centred: the largest the
+         drawing goes on a square canvas with nothing trimmed. The plate shows white at the sides; the
+         drawing meets the top and bottom edges. His master is a
          logo on a white field, not a full-bleed card: its own margins are trimmed to the drawing's
          bounding box first, because the empty white around it is not part of the drawing and would
          shrink it back to the size he already called too small. The drawing itself loses nothing.
@@ -37,8 +38,10 @@ RES = os.path.join(ROOT, "apps", "pdfcraft-android", "android", "app", "src", "m
                    "drawable-nodpi")
 
 N = 1024
-# The drawing's height as a fraction of the canvas: the rest is his solid white plate, edge to edge.
-ART = 0.88
+# The drawing's height as a fraction of the canvas: the rest is his solid white plate, edge to edge. 1.00 is as large
+# as the drawing goes on a square canvas without cropping any of it - he chose exactly this on 27 December 2026, after
+# being shown that the wordmark is what caps it at 1.00 and that dropping it would allow 30-42% more.
+ART = 1.00
 PLATE = (255, 255, 255)
 
 
